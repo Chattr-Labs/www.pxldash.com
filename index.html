@@ -7,7 +7,7 @@
   <meta name="description" content="PxlDash drives a 128×64 LED panel on your wall: your flights, your teams, your countdowns, your own messages and your weather, one thing at a time.">
   <meta name="theme-color" content="#0c0a09">
   <meta property="og:title" content="PxlDash">
-  <meta property="og:description" content="Your wall, lit by what's happening now.">
+  <meta property="og:description" content="A small LED panel for your wall that shows flights, game scores, countdowns and the weather.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,6 +26,7 @@
         <a href="#sports">Sports</a>
         <a href="#countdowns">Countdowns</a>
         <a href="#messages">Messages</a>
+        <a href="#animations">Animations</a>
         <a href="#modules">Modules</a>
       </nav>
       <a class="btn btn-ghost" href="https://app.pxldash.com">Sign in</a>
@@ -36,36 +37,32 @@
     <!-- Hero ─────────────────────────────────────────────── -->
     <section class="hero wrap">
       <div class="hero-copy">
-        <p class="kicker">128 × 64 RGB LED · on your wall</p>
-        <h1>Your wall, lit by what's happening now.</h1>
+        <h1>An LED panel for your wall.</h1>
         <p class="lede">
-          PxlDash drives a small LED panel that hangs like a picture and shows one
-          thing at a time: the flight you're waiting on, the game you're following,
-          the days until a birthday, or the weather.
+          It hangs like a picture and shows one thing at a time: the flight you're
+          waiting on, the game you're following, the days until a birthday, or the
+          weather. You choose what it shows from your account.
         </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#flights">See the boards</a>
-        </div>
       </div>
 
       <figure class="panel panel-hero" data-rotate>
         <div class="bezel"><canvas aria-hidden="true"></canvas></div>
         <figcaption class="panel-meta">
-          <span class="panel-label" aria-live="polite">FLIGHTS · TAXIING</span>
+          <span class="panel-label">Flights: taxiing</span>
           <span class="pills" aria-hidden="true"></span>
         </figcaption>
         <script type="application/json">
           [
-            {"src": "assets/boards/flights_taxiing.png", "label": "FLIGHTS · TAXIING"},
-            {"src": "assets/boards/cfb_live.png", "label": "COLLEGE FOOTBALL · LIVE"},
-            {"src": "assets/boards/countdown_pair_halloween.png", "label": "COUNTDOWN · 23 DAYS"},
-            {"src": "assets/boards/flights_layover.png", "label": "FLIGHTS · LAYOVER"},
-            {"src": "assets/boards/nfl_live.png", "label": "NFL · LIVE"},
-            {"src": "assets/boards/custom_welcome_home.png", "label": "MESSAGE · WELCOME HOME"},
-            {"src": "assets/boards/flights_overhead.png", "label": "FLIGHTS · OVERHEAD"},
-            {"src": "assets/boards/countdown_bday_calm.png", "label": "COUNTDOWN · THE DAY"},
-            {"src": "assets/boards/anim_jack_o_lantern_grin.png", "label": "ANIMATION · JACK-O'-LANTERN"},
-            {"src": "assets/boards/flights_idle.png", "label": "WEATHER · AMBIENT"}
+            {"src": "assets/boards/flights_taxiing.png", "label": "Flights: taxiing"},
+            {"src": "assets/boards/cfb_live.png", "label": "College football: live game"},
+            {"src": "assets/boards/countdown_pair_halloween.png", "label": "Countdown: Halloween"},
+            {"src": "assets/boards/flights_layover.png", "label": "Flights: layover"},
+            {"src": "assets/boards/nfl_live.png", "label": "NFL: live game"},
+            {"src": "assets/boards/custom_welcome_home.png", "label": "Message: welcome home"},
+            {"src": "assets/boards/flights_overhead.png", "label": "Flights: plane overhead"},
+            {"src": "assets/boards/countdown_bday_calm.png", "label": "Countdown: birthday"},
+            {"src": "assets/boards/anim_jack_o_lantern_grin.png", "label": "Animation: jack-o'-lantern"},
+            {"src": "assets/boards/flights_idle.png", "label": "Weather"}
           ]
         </script>
       </figure>
@@ -74,54 +71,52 @@
     <!-- Flights ───────────────────────────────────────────── -->
     <section class="section wrap" id="flights">
       <div class="section-head">
-        <p class="kicker"><span class="glyph" data-glyph="010111010" style="--mod: var(--mod-flights)"></span>Flights</p>
-        <h2>Your trip, from schedule to gate.</h2>
+        <h2>Flights</h2>
         <p class="body">
-          Import a pilot's calendar feed, or track individual flights. PxlDash
-          provides updates pre-flight, during taxi, and during flight to keep the
-          whole house up to date. Between trips it shows what's flying over the house.
+          Import a pilot's calendar feed, or track individual flights. The panel
+          shows the next trip, the gate before departure, taxi time, progress in the
+          air, then the layover or landing. Between trips it shows the planes flying
+          over the house.
         </p>
       </div>
       <div class="gallery gallery-4">
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/flights_trip_pending.png" role="img" aria-label="Next trip: SLC to ATL, departs in 4 hours"></canvas></div><figcaption class="panel-label">NEXT TRIP</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/flights_pre_flight.png" role="img" aria-label="Pre-flight: gate C12, departs in 45 minutes"></canvas></div><figcaption class="panel-label">PRE-FLIGHT</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/flights_taxiing.png" role="img" aria-label="Taxiing: out of gate 12 minutes"></canvas></div><figcaption class="panel-label">TAXIING</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/flights_in_flight.png" role="img" aria-label="In flight: SLC to ATL with a progress rail and ETA"></canvas></div><figcaption class="panel-label">IN FLIGHT</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/flights_post_flight.png" role="img" aria-label="Landed in ATL on time"></canvas></div><figcaption class="panel-label">LANDED</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/flights_layover.png" role="img" aria-label="Layover in Atlanta with local time, weather and next leg"></canvas></div><figcaption class="panel-label">LAYOVER</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/flights_overhead.png" role="img" aria-label="Overhead: an Airbus A321 from Colorado Springs to Salt Lake City"></canvas></div><figcaption class="panel-label">OVERHEAD</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/flights_idle.png" role="img" aria-label="Idle: the time, the date and the weather"></canvas></div><figcaption class="panel-label">IDLE</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/flights_trip_pending.png" role="img" aria-label="Next trip: SLC to ATL, departs in 4 hours"></canvas></div><figcaption class="panel-label">Next trip</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/flights_pre_flight.png" role="img" aria-label="Pre-flight: gate C12, departs in 45 minutes"></canvas></div><figcaption class="panel-label">Pre-flight</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/flights_taxiing.png" role="img" aria-label="Taxiing: out of gate 12 minutes"></canvas></div><figcaption class="panel-label">Taxiing</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/flights_in_flight.png" role="img" aria-label="In flight: SLC to ATL with a progress rail and ETA"></canvas></div><figcaption class="panel-label">In flight</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/flights_post_flight.png" role="img" aria-label="Landed in ATL on time"></canvas></div><figcaption class="panel-label">Landed</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/flights_layover.png" role="img" aria-label="Layover in Atlanta with local time, weather and next leg"></canvas></div><figcaption class="panel-label">Layover</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/flights_overhead.png" role="img" aria-label="Overhead: an Airbus A321 from Colorado Springs to Salt Lake City"></canvas></div><figcaption class="panel-label">Plane overhead</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/flights_idle.png" role="img" aria-label="Idle: the time, the date and the weather"></canvas></div><figcaption class="panel-label">Between trips</figcaption></figure>
       </div>
     </section>
 
     <!-- Sports ────────────────────────────────────────────── -->
     <section class="section wrap" id="sports">
       <div class="section-head">
-        <p class="kicker"><span class="glyph" data-glyph="101111010" style="--mod: var(--mod-cfb)"></span><span class="glyph" data-glyph="010101010" style="--mod: var(--mod-nfl)"></span>Sports</p>
-        <h2>Your teams lead the wall.</h2>
+        <h2>College football and NFL</h2>
         <p class="body">
           Live scores with the game clock, down and distance, and field position.
-          Pick your college and NFL teams; when they're idle the wall shows their
-          next game, their standing, and the rest of the scoreboard.
+          Pick your college and NFL teams. When they aren't playing, the panel shows
+          their next game, their standing, and the other scores.
         </p>
       </div>
       <div class="gallery gallery-4">
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/cfb_live.png" role="img" aria-label="Live: BYU 21, Kansas State 14, third quarter 7:42, third and 7 at the KSU 43"></canvas></div><figcaption class="panel-label">CFB · LIVE</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/cfb_touchdown_reveal.png" role="img" aria-label="BYU scores: 28-14, extra point good"></canvas></div><figcaption class="panel-label">CFB · TOUCHDOWN</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/cfb_spotlight_ranked.png" role="img" aria-label="Texas Tech, ranked 11th, 5-1, at number 4 Utah Friday 7:30 PM"></canvas></div><figcaption class="panel-label">CFB · NEXT GAME</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/cfb_list.png" role="img" aria-label="Big 12 scoreboard: five games with scores and kickoff times"></canvas></div><figcaption class="panel-label">CFB · SCOREBOARD</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/nfl_live.png" role="img" aria-label="Week 7: Chicago 27, New England 14, third quarter 4:11, first and 15 at the CHI 30"></canvas></div><figcaption class="panel-label">NFL · LIVE</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/nfl_final_ot.png" role="img" aria-label="Final: Atlanta 23, Baltimore 30, Baltimore wins in overtime"></canvas></div><figcaption class="panel-label">NFL · FINAL</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/nfl_spotlight_standing.png" role="img" aria-label="Kansas City, first in the AFC West at 5-0, at Seattle Sunday 6:20 PM"></canvas></div><figcaption class="panel-label">NFL · STANDING</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/nfl_list.png" role="img" aria-label="AFC North scoreboard: three games in the third quarter, at half and final"></canvas></div><figcaption class="panel-label">NFL · DIVISION</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/cfb_live.png" role="img" aria-label="Live: BYU 21, Kansas State 14, third quarter 7:42, third and 7 at the KSU 43"></canvas></div><figcaption class="panel-label">College: live game</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/cfb_touchdown_reveal.png" role="img" aria-label="BYU scores: 28-14, extra point good"></canvas></div><figcaption class="panel-label">College: touchdown</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/cfb_spotlight_ranked.png" role="img" aria-label="Texas Tech, ranked 11th, 5-1, at number 4 Utah Friday 7:30 PM"></canvas></div><figcaption class="panel-label">College: next game</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/cfb_list.png" role="img" aria-label="Big 12 scoreboard: five games with scores and kickoff times"></canvas></div><figcaption class="panel-label">College: conference scores</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/nfl_live.png" role="img" aria-label="Week 7: Chicago 27, New England 14, third quarter 4:11, first and 15 at the CHI 30"></canvas></div><figcaption class="panel-label">NFL: live game</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/nfl_final_ot.png" role="img" aria-label="Final: Atlanta 23, Baltimore 30, Baltimore wins in overtime"></canvas></div><figcaption class="panel-label">NFL: final</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/nfl_spotlight_standing.png" role="img" aria-label="Kansas City, first in the AFC West at 5-0, at Seattle Sunday 6:20 PM"></canvas></div><figcaption class="panel-label">NFL: standing</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/nfl_list.png" role="img" aria-label="AFC North scoreboard: three games in the third quarter, at half and final"></canvas></div><figcaption class="panel-label">NFL: division scores</figcaption></figure>
       </div>
     </section>
 
     <!-- Countdowns ──────────────────────────────────────── -->
     <section class="section wrap" id="countdowns">
       <div class="section-head">
-        <p class="kicker"><span class="glyph" data-glyph="111010111" style="--mod: var(--mod-countdown)"></span>Countdowns</p>
-        <h2>Count down to the next big day.</h2>
+        <h2>Countdowns</h2>
         <p class="body">
           Name a date, pick a sprite or two, and the wall counts the days (or the
           days and hours). Set a time and the last hour ticks down in minutes and
@@ -130,22 +125,21 @@
         </p>
       </div>
       <div class="gallery gallery-4">
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/countdown_pair_halloween.png" role="img" aria-label="23 days until Halloween, between a jack-o'-lantern and a ghost"></canvas></div><figcaption class="panel-label">DAYS</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/countdown_hyrum.png" role="img" aria-label="12 days 4 hours until Hyrum's birthday, beside a red balloon"></canvas></div><figcaption class="panel-label">DAYS + HOURS</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/countdown_xmas_garland.png" role="img" aria-label="80 days until Christmas under a garland of lights"></canvas></div><figcaption class="panel-label">GARLAND</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/countdown_grandma.png" role="img" aria-label="145 days until Grandma and Grandpa's 50th anniversary, beside a heart"></canvas></div><figcaption class="panel-label">LONG NAMES</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/countdown_final_hour.png" role="img" aria-label="42 minutes 17 seconds until New Year, with a firework"></canvas></div><figcaption class="panel-label">FINAL HOUR</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/countdown_bday_calm.png" role="img" aria-label="Happy birthday Hyrum, framed by balloons"></canvas></div><figcaption class="panel-label">BIRTHDAY</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/countdown_halloween_finish.png" role="img" aria-label="Happy Halloween with bats, a moon, ghosts and pumpkins"></canvas></div><figcaption class="panel-label">HALLOWEEN</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/countdown_xmas_finish.png" role="img" aria-label="Merry Christmas! between strings of lights and ornaments"></canvas></div><figcaption class="panel-label">CHRISTMAS</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/countdown_pair_halloween.png" role="img" aria-label="23 days until Halloween, between a jack-o'-lantern and a ghost"></canvas></div><figcaption class="panel-label">Days</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/countdown_hyrum.png" role="img" aria-label="12 days 4 hours until Hyrum's birthday, beside a red balloon"></canvas></div><figcaption class="panel-label">Days and hours</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/countdown_xmas_garland.png" role="img" aria-label="80 days until Christmas under a garland of lights"></canvas></div><figcaption class="panel-label">Garland</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/countdown_grandma.png" role="img" aria-label="145 days until Grandma and Grandpa's 50th anniversary, beside a heart"></canvas></div><figcaption class="panel-label">Long names</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/countdown_final_hour.png" role="img" aria-label="42 minutes 17 seconds until New Year, with a firework"></canvas></div><figcaption class="panel-label">Final hour</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/countdown_bday_calm.png" role="img" aria-label="Happy birthday Hyrum, framed by balloons"></canvas></div><figcaption class="panel-label">Birthday</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/countdown_halloween_finish.png" role="img" aria-label="Happy Halloween with bats, a moon, ghosts and pumpkins"></canvas></div><figcaption class="panel-label">Halloween</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/countdown_xmas_finish.png" role="img" aria-label="Merry Christmas! between strings of lights and ornaments"></canvas></div><figcaption class="panel-label">Christmas</figcaption></figure>
       </div>
     </section>
 
     <!-- Messages ───────────────────────────────────────── -->
     <section class="section wrap" id="messages">
       <div class="section-head">
-        <p class="kicker"><span class="glyph" data-glyph="111111010" style="--mod: var(--mod-custom)"></span>Custom messages</p>
-        <h2>Put your own words on the wall.</h2>
+        <h2>Custom messages</h2>
         <p class="body">
           Place text, sprites and lines anywhere on the panel, pick a backdrop if
           you want one, and switch the message on when it's time: a welcome home,
@@ -153,108 +147,69 @@
         </p>
       </div>
       <div class="gallery gallery-4">
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/custom_welcome_home.png" role="img" aria-label="Welcome home, Sam! between two balloons and confetti"></canvas></div><figcaption class="panel-label">WELCOME HOME</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/custom_game_night.png" role="img" aria-label="Game night, Friday 7:00, bring snacks, with two stars"></canvas></div><figcaption class="panel-label">GAME NIGHT</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/custom_good_luck.png" role="img" aria-label="Good luck, Ava! among stars"></canvas></div><figcaption class="panel-label">GOOD LUCK</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/custom_anniversary.png" role="img" aria-label="Happy 10th, Mom and Dad, framed by hearts"></canvas></div><figcaption class="panel-label">ANNIVERSARY</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/custom_welcome_home.png" role="img" aria-label="Welcome home, Sam! between two balloons and confetti"></canvas></div><figcaption class="panel-label">Welcome home</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/custom_game_night.png" role="img" aria-label="Game night, Friday 7:00, bring snacks, with two stars"></canvas></div><figcaption class="panel-label">Game night</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/custom_good_luck.png" role="img" aria-label="Good luck, Ava! among stars"></canvas></div><figcaption class="panel-label">Good luck</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/custom_anniversary.png" role="img" aria-label="Happy 10th, Mom and Dad, framed by hearts"></canvas></div><figcaption class="panel-label">Anniversary</figcaption></figure>
       </div>
     </section>
 
     <!-- Animations ─────────────────────────────────────── -->
     <section class="section wrap" id="animations">
       <div class="section-head">
-        <p class="kicker"><span class="glyph" data-glyph="100110100" style="--mod: var(--mod-animations)"></span>Animations</p>
-        <h2>Something to watch when nothing's on.</h2>
+        <h2>Animations</h2>
         <p class="body">
-          Pick a seasonal animation for the quiet hours. The jack-o'-lantern rests,
-          blinks, flickers, grins and stares, and the panel plays it on its own
-          clock, so it never sits still for long.
+          Pick a seasonal animation to play when nothing else is on. The
+          jack-o'-lantern rests, blinks, flickers, grins and stares.
         </p>
       </div>
       <div class="gallery gallery-4">
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/anim_jack_o_lantern_rest.png" role="img" aria-label="A jack-o'-lantern at rest"></canvas></div><figcaption class="panel-label">REST</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/anim_jack_o_lantern_blink.png" role="img" aria-label="The jack-o'-lantern blinking"></canvas></div><figcaption class="panel-label">BLINK</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/anim_jack_o_lantern_grin.png" role="img" aria-label="The jack-o'-lantern grinning wide"></canvas></div><figcaption class="panel-label">GRIN</figcaption></figure>
-        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/anim_jack_o_lantern_wide.png" role="img" aria-label="The jack-o'-lantern staring wide-eyed"></canvas></div><figcaption class="panel-label">STARE</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/anim_jack_o_lantern_rest.png" role="img" aria-label="A jack-o'-lantern at rest"></canvas></div><figcaption class="panel-label">Rest</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/anim_jack_o_lantern_blink.png" role="img" aria-label="The jack-o'-lantern blinking"></canvas></div><figcaption class="panel-label">Blink</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/anim_jack_o_lantern_grin.png" role="img" aria-label="The jack-o'-lantern grinning wide"></canvas></div><figcaption class="panel-label">Grin</figcaption></figure>
+        <figure class="panel"><div class="bezel"><canvas data-src="assets/boards/anim_jack_o_lantern_wide.png" role="img" aria-label="The jack-o'-lantern staring wide-eyed"></canvas></div><figcaption class="panel-label">Stare</figcaption></figure>
       </div>
     </section>
 
     <!-- Modules ───────────────────────────────────────────── -->
     <section class="section wrap" id="modules">
       <div class="section-head">
-        <p class="kicker">Modules</p>
-        <h2>Pick what the wall shows.</h2>
+        <h2>Modules</h2>
         <p class="body">
-          Choose the modules that you want to display on the board — set your
-          favorite teams, track flights, count down to a birthday, or just show
-          the weather.
+          Turn on the ones you want. With more than one on, the panel takes turns.
         </p>
       </div>
-      <ul class="modules">
-        <li class="module" style="--mod: var(--mod-flights)">
-          <span class="glyph glyph-tile" data-glyph="010111010"></span>
-          <div><h3>Flights</h3><p>Trips, legs and live position from your calendar</p></div>
-          <span class="state">available</span>
-        </li>
-        <li class="module" style="--mod: var(--mod-cfb)">
-          <span class="glyph glyph-tile" data-glyph="101111010"></span>
-          <div><h3>College football</h3><p>Your teams lead the wall</p></div>
-          <span class="state">available</span>
-        </li>
-        <li class="module" style="--mod: var(--mod-nfl)">
-          <span class="glyph glyph-tile" data-glyph="010101010"></span>
-          <div><h3>NFL</h3><p>Your teams and your division</p></div>
-          <span class="state">available</span>
-        </li>
-        <li class="module" style="--mod: var(--mod-countdown)">
-          <span class="glyph glyph-tile" data-glyph="111010111"></span>
-          <div><h3>Countdowns</h3><p>The days until birthdays and holidays</p></div>
-          <span class="state">available</span>
-        </li>
-        <li class="module" style="--mod: var(--mod-custom)">
-          <span class="glyph glyph-tile" data-glyph="111111010"></span>
-          <div><h3>Custom message</h3><p>Your own words and sprites, laid out freely</p></div>
-          <span class="state">available</span>
-        </li>
-        <li class="module" style="--mod: var(--mod-animations)">
-          <span class="glyph glyph-tile" data-glyph="100110100"></span>
-          <div><h3>Animations</h3><p>Seasonal art that moves on its own</p></div>
-          <span class="state">available</span>
-        </li>
-        <li class="module" style="--mod: var(--mod-weather)">
-          <span class="glyph glyph-tile" data-glyph="010111111"></span>
-          <div><h3>Weather</h3><p>The time and the current weather</p></div>
-          <span class="state">available</span>
-        </li>
-        <li class="module soon" style="--mod: var(--mod-markets)">
-          <span class="glyph glyph-tile" data-glyph="001010100"></span>
-          <div><h3>Markets</h3><p>Indices and a watchlist</p></div>
-          <span class="state">soon</span>
-        </li>
-        <li class="module soon" style="--mod: var(--mod-transit)">
-          <span class="glyph glyph-tile" data-glyph="111010010"></span>
-          <div><h3>Transit</h3><p>Next departures from your stops</p></div>
-          <span class="state">soon</span>
-        </li>
-        <li class="module soon" style="--mod: var(--mod-calendar)">
-          <span class="glyph glyph-tile" data-glyph="111101111"></span>
-          <div><h3>Calendar</h3><p>What's next, from any iCal feed</p></div>
-          <span class="state">soon</span>
-        </li>
-        <li class="module soon" style="--mod: var(--mod-home)">
-          <span class="glyph glyph-tile" data-glyph="010111101"></span>
-          <div><h3>Home</h3><p>Sensors and switches</p></div>
-          <span class="state">soon</span>
-        </li>
-      </ul>
+      <div class="module-lists">
+        <div class="module-group">
+          <h3>Available now</h3>
+          <ul class="modules">
+            <li><h3>Flights</h3><p>Trips from a pilot's calendar feed or single flights, and planes overhead</p></li>
+            <li><h3>College football</h3><p>Live scores, next games and conference scores</p></li>
+            <li><h3>NFL</h3><p>Live scores, standings and division scores</p></li>
+            <li><h3>Countdowns</h3><p>Days until birthdays and holidays</p></li>
+            <li><h3>Custom messages</h3><p>Your own words and sprites</p></li>
+            <li><h3>Animations</h3><p>Seasonal art that moves</p></li>
+            <li><h3>Weather</h3><p>The time and the current weather</p></li>
+          </ul>
+        </div>
+        <div class="module-group">
+          <h3>Coming later</h3>
+          <ul class="modules modules-soon">
+            <li><h3>Markets</h3><p>Indices and a watchlist</p></li>
+            <li><h3>Transit</h3><p>Next departures from your stops</p></li>
+            <li><h3>Calendar</h3><p>What's next, from any iCal feed</p></li>
+            <li><h3>Home</h3><p>Sensors and switches</p></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <!-- Closing ───────────────────────────────────────────── -->
     <section class="section wrap closing">
-      <h2>Ready when your panel is.</h2>
+      <h2>Setting up a panel</h2>
       <p class="body">
-        Sign in with your email and plug the panel in. It shows a short code to
-        pair with your account, and from then on it keeps itself up to date.
+        Sign in with your email and plug the panel in. It shows a short code;
+        enter it in your account to pair the two. After that it updates on its own.
       </p>
       <a class="btn btn-primary" href="https://app.pxldash.com">Sign in</a>
     </section>
@@ -263,7 +218,7 @@
   <footer class="footer">
     <div class="wrap footer-row">
       <span class="brand brand-sm"><img src="favicon.svg" alt="" width="20" height="20"><span>PxlDash</span></span>
-      <span class="faint">Light on a dark grid.</span>
+      <a class="faint" href="https://app.pxldash.com">Sign in</a>
     </div>
   </footer>
 </body>

@@ -198,15 +198,4 @@
       }
     });
   });
-
-  // ── module glyphs ───────────────────────────────────────
-
-  document.querySelectorAll("[data-glyph]").forEach((el) => {
-    for (const bit of el.dataset.glyph) {
-      const dot = document.createElement("i");
-      if (bit === "0") dot.className = "off";
-      el.append(dot);
-    }
-    el.setAttribute("aria-hidden", "true");
-  });
 })();

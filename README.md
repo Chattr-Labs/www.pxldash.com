@@ -9,9 +9,9 @@ HTML, CSS and JS with no build step, served by GitHub Pages.
 | --- | --- |
 | `index.html` | The whole page |
 | `assets/site.css` | Styles; tokens mirror pxldash's `docs/design-system.md` (Night theme) |
-| `assets/site.js` | Draws board frames as LED dots on canvas, runs the hero rotation, builds module glyphs |
+| `assets/site.js` | Draws board frames as LED dots on canvas and runs the hero rotation |
 | `assets/boards/*.png` | Real 128×64 frames rendered by the pxldash server from its preview fixtures |
-| `assets/fonts/` | Geist and Geist Mono (OFL), copied from pxldash |
+| `assets/fonts/` | Geist (OFL), copied from pxldash |
 | `.nojekyll` | Serve files as-is; skip Jekyll |
 
 ## Preview locally
